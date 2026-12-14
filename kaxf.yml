@@ -1,0 +1,30 @@
+# KaxaFirme (KXF): native targets and service inventory / targets nativos e inventário
+project: DITEI-STP-dcpu-admin
+bin:
+  product: DITEI-STP-dcpu-admin
+  release:
+    repository: project
+  platforms:
+  - linux-amd64
+  - windows-amd64
+  - darwin-arm64
+  targets: {}
+  services:
+    .:
+      kind: node-or-web
+      native: false
+      reason: requires-native-packaging
+      build_scripts:
+      - build
+    temp_repo:
+      kind: node-or-web
+      native: false
+      reason: requires-native-packaging
+      build_scripts:
+      - build
+  prerequisites:
+    version_file: VERSION
+    version_present: false
+    signing_environment:
+    - KXF_URL
+    - KXF_SIGN_TOKEN
